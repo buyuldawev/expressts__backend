@@ -12,6 +12,12 @@ const envSchema = z.object({
 
     MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
+    JWT_ACCESS_SECRET: z.string().min(1, "MONGODB_URI is required"),
+    JWT_REFRESH_SECRET: z.string().min(1, "MONGODB_URI is required"),
+
+    PREFIX: z.coerce.number().int().positive(),
+
+
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

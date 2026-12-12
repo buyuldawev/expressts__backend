@@ -1,0 +1,32 @@
+
+import { model, Schema, Types } from "mongoose";
+
+const schema = new Schema(
+  {
+    card_number: {
+      type: String,
+      required: true,
+      unique: true,
+      immutable: true
+    },
+
+    user_id: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      unique: true
+    },
+
+    status: {
+      type: String,
+      enum: ["active", "blocked"],
+      default: "active"
+    }
+  },
+  {
+    timestamps: true,
+    versionKey: false
+  }
+);
+
+export const CardSchema = model("Card", schema);

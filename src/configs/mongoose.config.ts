@@ -10,7 +10,7 @@ export const connectDatabase = async (): Promise<void> => {
       serverSelectionTimeoutMS: 5000,
     });
 
-    logger({message: "Connected successfully"});
+    logger({message: "Connected successfully", type: "success"});
   } catch (error) {
     logger({message: `Connection failed ${error}`, type: "error"} );
     throw error;
@@ -32,7 +32,7 @@ mongoose.connection.on("disconnected", () => {
 });
 
 mongoose.connection.on("reconnected", () => {
-  logger({message: "Connection restored"});
+  logger({message: "Connection restored", type: "success"});
 });
 
 mongoose.connection.on("error", (error) => {
