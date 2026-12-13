@@ -1,6 +1,6 @@
 
 import { logger } from "@buyuldawevv/logger";
-import { Request, Response } from "express";
+import { Request, Response, type Errback } from "express";
 import { IUser } from "../index.js";
 import { authService } from "../services/auth.service.js";
 import { tokenService } from "../utils/token.util.js";
@@ -15,6 +15,8 @@ class AuthController {
                 birthday,
                 password
             }: IUser = req.body;
+
+            logger({message: req.body});
 
             const result = await authService.register({
                 full_name,

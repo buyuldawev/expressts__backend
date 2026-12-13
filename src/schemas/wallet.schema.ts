@@ -17,6 +17,11 @@ const schema = new Schema(
       unique: true
     },
 
+    balance: {
+      type: String,
+      default: "0"
+    },
+
     status: {
       type: String,
       enum: ["active", "blocked"],
@@ -29,4 +34,4 @@ const schema = new Schema(
   }
 );
 
-export const CardSchema = model("Card", schema);
+export const WalletSchema = model("Wallet", schema);
