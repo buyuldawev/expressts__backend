@@ -1,6 +1,7 @@
 import { model, Schema } from "mongoose";
+import { randomUUID } from "node:crypto";
 
-const transactionSchema = new Schema(
+const schema = new Schema(
     {
         from_wallet: {
             type: Schema.Types.ObjectId,
@@ -34,7 +35,8 @@ const transactionSchema = new Schema(
         reference: {
             type: String,
             required: true,
-            unique: true
+            unique: true,
+            default: () => randomUUID()
         }
     },
     {
@@ -43,7 +45,7 @@ const transactionSchema = new Schema(
     }
 );
 
-export const Transaction = model(
+export const TransactionSchema = model(
     "Transaction",
-    transactionSchema
+    schema
 );

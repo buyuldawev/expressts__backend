@@ -1,5 +1,6 @@
 import {Router} from "express"
+import { transactionController } from "../controllers/transaction.controller.js";
 
-const router = Router();
+export const router = Router();
 
-router.post('/send', async () => {});
+router.post('/send', transactionController.sender);

@@ -1,6 +1,7 @@
 
 import "dotenv/config";
 import "./events/listeners/card.listener.js";
+import "./events/listeners/transaction.listener.js";
 
 import {
   connectDatabase,
