@@ -90,7 +90,6 @@ class TransactionService {
             })
 
             logger({message: `transaction created: ${transaction}`})
-            logger({message: typeof(transaction)})
             return transaction;
         } finally {
             await session.endSession();
