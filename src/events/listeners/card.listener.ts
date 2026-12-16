@@ -11,7 +11,6 @@ eventEmitter.on(EVENTS.USER_REGISTERED, async ({ userId }) => {
             user_id: userId,
             card_number: cardNumber
         });
-
         
     } catch (error) {
         console.error("Card creation error:", error);

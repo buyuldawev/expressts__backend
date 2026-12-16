@@ -19,7 +19,7 @@ const schema = new Schema(
 
     balance: {
       type: String,
-      default: "0"
+      default: "250000"
     },
 
     status: {
